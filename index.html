@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kidney therapies pocket guide</title>
+<meta name="claude:search" content="A phone-friendly pocket reference of newer kidney disease therapies, grouped by disease, with a card per drug giving indication, approval status, dose, safety program and how to obtain it. Includes treatment algorithms, key trials, pre-order checklists, monitoring and a search box. Resembles a clinical drug handbook or formulary app.">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kidney Rx">
+<meta name="theme-color" content="#00a86b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0f0d,#e9f3ee);--mute:light-dark(#4d5a54,#a8bcb2);--em:light-dark(#00a86b,#2fd394);--emk:light-dark(#007a4e,#2fd394);--pink:light-dark(#ffd6e0,#4a1f2b);--card:light-dark(#f4f8f6,#0b2318);--line:light-dark(#d8e3de,#1d3a2d);--warn:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:118px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Schibsted Grotesk',system-ui,-apple-system,sans-serif;overflow-x:clip}
+a{color:var(--emk)}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.hero{background:var(--em);color:#04140d;padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:20px}
+header.hero h1{font-weight:800;font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 8px}
+header.hero p{margin:0;max-width:62ch;font-size:16px}
+header.hero .meta{font-size:14px;margin-top:10px;opacity:.85}
+header.hero a{color:#04140d;font-weight:600}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px 8px}
+.bar input{width:100%;font:inherit;font-size:16px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.bar input:focus{outline:none;border-color:var(--em)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:8px 12px;border-radius:999px;font-size:14px;min-height:36px;display:flex;align-items:center}
+.chips a:focus-visible{outline:2px solid var(--em)}
+section{padding-block:28px 8px;border-bottom:1px solid var(--line)}
+h2{font-weight:800;font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 8px}
+h3{font-size:18px;margin:22px 0 10px}
+.lead{max-width:70ch;margin:0 0 14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card h4{margin:0;font-size:18px;line-height:1.25}
+.card .brand{color:var(--mute);font-size:14px;margin:2px 0 8px}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:3px 9px;border-radius:999px;margin-bottom:8px}
+.full{background:var(--em);color:#04140d}.acc{background:var(--pink);color:light-dark(#5a1a2c,#ffd6e0)}.off{background:var(--line);color:var(--ink)}.warn{background:var(--warn);color:light-dark(#fff,#2b0a08)}.inv{border:1px dashed var(--mute);color:var(--mute)}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:15px}
+dt{color:var(--mute);font-size:13px;padding-top:2px}
+dd{margin:0}
+.card .lbl{display:inline-block;margin-top:10px;font-size:14px;font-weight:600}
+ol.steps{margin:0;padding-left:22px;max-width:80ch}
+ol.steps li{margin-bottom:6px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:0 14px}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px;display:flex;align-items:center}
+summary:focus-visible{outline:2px solid var(--em)}
+details[open] summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.trial{padding:8px 0;border-bottom:1px solid var(--line)}
+.trial:last-child{border-bottom:0}
+.trial b{display:block}
+.trial span{color:var(--mute);font-size:14px}
+ul.check{list-style:none;padding:0;margin:0 0 12px}
+ul.check li{padding:4px 0 4px 26px;position:relative}
+ul.check li::before{content:'';position:absolute;left:2px;top:9px;width:14px;height:14px;border:2px solid var(--em);border-radius:4px}
+.ck h5{margin:8px 0 4px;font-size:15px}
+.tl{display:grid;gap:0}
+.tl div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.tl b{color:var(--emk)}
+.watch{background:var(--pink);color:light-dark(#3a0f1b,#ffe9ef);border-radius:14px;padding:14px 16px;margin-top:14px}
+.watch ul{margin:6px 0 0;padding-left:20px}
+.note{color:var(--mute);font-size:14px}
+.hide{display:none!important}
+footer{padding-block:24px 40px}
+@media (min-width:900px){.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1>Kidney therapies pocket guide</h1>
+<p>Newer agents by disease: who gets them, the dose, the safety program, and how to get them. Tap a disease below or search any drug.</p>
+<p class="meta">Updated Dec 12, 2026. Full version with diagrams and sources: <a href="https://claude.ai/artifact/54nrsN9vRzyKrpwEsAFKyk">Newer therapies for glomerular disease</a>. Verify against the current label before prescribing.</p>
+</div></header>
+<div class="bar"><div class="wrap">
+<input id="q" type="search" placeholder="Search drug, brand, disease or trial" aria-label="Search" autocomplete="off">
+<nav class="chips" id="chips" aria-label="Sections"></nav>
+</div></div>
+<main class="wrap" id="main">
+<section id="recent"><div class="two"><div>
+<h2>What changed recently</h2>
+<div class="tl" id="tl"></div></div>
+<div><div class="watch"><b>Decisions to watch</b><ul id="watch"></ul></div></div></div></section>
+</main>
+<footer class="wrap note">Trial figures for older studies and doses for older agents are summarized from their labels and publications. ICD-10 codes on checklists should be confirmed with a coder. Source links for every claim are in the full doc.</footer>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DM=q=>'https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query='+q;
+const GAZ='https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/125486s042lbl.pdf';
+const FIL='https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=d7354af1-f304-f4d9-e053-2995a90ab219&type=display';
+const TL=[
+['Nov 2026','Obinutuzumab (Gazyva): primary membranous nephropathy'],
+['Sept 2026','Obinutuzumab (Gazyva): childhood nephrotic syndrome, age 2+'],
+['Sept 2026','Finerenone (Kerendia): CKD with type 1 diabetes'],
+['July 2026','Iptacopan (Fabhalta): IgAN converted to full approval'],
+['July 2026','Atacicept (Trutakna): IgAN, accelerated'],
+['Apr 2026','Sparsentan (Filspari): FSGS without nephrotic syndrome, age 8+'],
+['Apr 2026','Avacopan (Tavneos): FDA proposed withdrawal; still marketed'],
+['Nov 2025','Sibeprenlimab (Voyxact): IgAN, accelerated'],
+['Oct 2025','Obinutuzumab (Gazyva): lupus nephritis'],
+['July 2025','Pegcetacoplan (Empaveli): C3G and IC-MPGN, age 12+'],
+['Apr 2025','Atrasentan (Vanrafia): IgAN, accelerated'],
+['Mar 2025','Iptacopan (Fabhalta): C3G'],
+['Jan 2025','Semaglutide (Ozempic): CKD with type 2 diabetes']];
+const WATCH=['Povetacicept for IgAN: FDA action Feb 2027','Sibeprenlimab full approval: Apr 2027','Atacicept full-approval filing: Q4 2026','Inaxaplin (APOL1) interim data: early 2027','Avacopan: final FDA decision on withdrawal'];
+const D=[
+{id:'igan',t:'IgA nephropathy',lead:'Six agents carry a US IgAN indication. Nefecon, sparsentan and iptacopan have full approval tied to kidney function; atrasentan, sibeprenlimab and atacicept are accelerated approvals on proteinuria.',
+drugs:[
+{n:'Budesonide delayed-release',b:'Tarpeyo · Calliditas/Asahi Kasei',s:'full',st:'Full approval, Dec 2023',ind:'Reduce loss of kidney function in adults with primary IgAN at risk of progression',dose:'16 mg PO daily x 9 months, then 8 mg daily x 2 weeks',safe:'No REMS. Watch glucose, BP, infection, edema',acc:'Specialty pharmacy; hub via tarpeyo.com',mon:'Glucose or A1c, BP, weight, edema, signs of infection or Cushing\'s monthly during the 9-month course; UPCR and eGFR at 3, 6, 9 months',u:DM('TARPEYO')},
+{n:'Sparsentan',b:'Filspari · Travere',s:'full',st:'Full approval, Sept 2024',ind:'Slow kidney function decline in adults with primary IgAN at risk of progression',dose:'200 mg daily x 14 days, then 400 mg daily. Replaces ACEi/ARB',safe:'Filspari REMS (liver): prescriber, patient, pharmacy certified; LFTs and bilirubin every 3 months. Embryo-fetal warning on label',acc:'Travere TotalCare 833-345-7727',mon:'ALT, AST, bilirubin before start and every 3 months (REMS); interrupt if ALT/AST above 3x ULN. K, eGFR, BP at 2 to 4 weeks, then every 3 months; UPCR at 3 to 6 months',u:FIL},
+{n:'Iptacopan',b:'Fabhalta · Novartis',s:'full',st:'Full approval, July 2026',ind:'Slow kidney function decline in adults with primary IgAN at risk of progression',dose:'200 mg PO BID',safe:'Fabhalta REMS: MenACWY, MenB, pneumococcal vaccines at least 2 weeks before',acc:'Novartis Patient Support; specialty pharmacy',mon:'Infection signs at every visit; meningococcal boosters per ACIP; lipids at 3 months; UPCR and eGFR every 3 months',u:DM('FABHALTA')},
+{n:'Atrasentan',b:'Vanrafia · Novartis',s:'acc',st:'Accelerated, Apr 2025',ind:'Reduce proteinuria in adults with IgAN at risk of rapid progression, generally UPCR 1.5 g/g or more',dose:'0.75 mg PO daily, added to max RASi',safe:'No REMS. Boxed warning embryo-fetal toxicity: pregnancy test, contraception to 2 weeks after',acc:'Novartis Patient Support; specialty pharmacy',mon:'Weight and edema at 2 to 4 weeks, then each visit; LFTs at baseline and as indicated; Hb; monthly pregnancy test if able to conceive; UPCR at 3 to 6 months',u:DM('VANRAFIA')},
+{n:'Sibeprenlimab',b:'Voyxact · Otsuka',s:'acc',st:'Accelerated, Nov 2025 · full decision Apr 2027',ind:'Reduce proteinuria in adults with primary IgAN at risk of progression',dose:'400 mg SC every 4 weeks, self-injected',safe:'No REMS. Infections, injection-site reactions',acc:'PANTHERx Rare (exclusive specialty pharmacy)',mon:'Infections and injection sites every 3 months; UPCR and eGFR every 3 months; IgA/IgG optional',u:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c8a93b32-0676-4704-86dc-cb65f425c6e5'},
+{n:'Atacicept',b:'Trutakna · Vera',s:'acc',st:'Accelerated, July 2026',ind:'Reduce proteinuria in adults with primary IgAN at risk of progression',dose:'150 mg SC weekly, autoinjector',safe:'No REMS. Check IgG at baseline',acc:'TRU SUPPORT hub (copay as low as $0 if commercial); veratx.com',mon:'IgG at baseline, 3 and 6 months, then every 6 months; hold if low IgG with recurrent infection; UPCR and eGFR every 3 months',u:'https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761486Orig1s000lbl.pdf'}],
+algo:['Treat anyone with proteinuria 0.5 g/d or more. Target under 0.5 g/d, ideally under 0.3 g/d (KDIGO 2025).','Track 1, reduce IgA immune complexes: 9-month Nefecon course (or reduced-dose steroids with prophylaxis); APRIL/BAFF agents and iptacopan sit here.','Track 2, manage nephron loss: max ACEi/ARB or sparsentan instead, plus SGLT2i, BP 120/70 or lower, sodium under 2 g/d; atrasentan is added to RASi.','Run both tracks at once. Reassess at 3 to 6 months; above target, add or switch agents.','Rapidly progressive IgAN: steroids plus cyclophosphamide.'],
+trials:[['ORIGIN 3','Atacicept vs placebo, 428 adults','UPCR -42% vs placebo at 36 weeks; 2-year eGFR slope -0.6 vs -5.6'],['VISIONARY','Sibeprenlimab vs placebo','UPCR -51% at 9 months; 24-month eGFR slope +0.3 vs -4.2'],['APPLAUSE-IgAN','Iptacopan vs placebo','UPCR -38% at 9 months; eGFR slope -3.0 vs -5.7 at 2 years'],['ALIGN','Atrasentan vs placebo','UPCR -36% at 36 weeks; eGFR pending'],['PROTECT','Sparsentan vs irbesartan','UPCR -50% vs -15% at 36 weeks; eGFR slope difference about 1 mL/min/yr'],['NefIgArd','Nefecon vs placebo','UPCR -27% at 9 months; eGFR about 5 mL/min better at 2 years']],
+check:[['Prior auth','ICD-10 N02.B- (e.g. N02.B9); biopsy; UPCR above threshold on max RASi for 90+ days; eGFR'],['Sparsentan','Enroll in Filspari REMS; baseline LFTs, bilirubin','Pregnancy test and contraception counseling','Stop ACEi/ARB the day it starts; baseline K'],['Iptacopan','Enroll in Fabhalta REMS','MenACWY, MenB, pneumococcal at least 2 weeks before (antibiotics if sooner)','Safety card; baseline lipids'],['Atrasentan','Pregnancy test; contraception through 2 weeks after','Baseline LFTs, weight, edema'],['Sibeprenlimab / atacicept','Biopsy-proven IgAN on max RASi','Vaccines up to date (live ones before start)','Atacicept: baseline IgG; enroll in TRU SUPPORT. Sibeprenlimab: send to PANTHERx Rare'],['Nefecon','Baseline glucose/A1c, BP; TB and HBV screen if at risk','Plan 2-week taper at month 9']],
+pipe:'Povetacicept (BLA, FDA action Feb 2027); zigakibart, ravulizumab, sefaxersen, felzartamab and telitacicept in late-stage trials.'},
+{id:'mn',t:'Membranous nephropathy',lead:'Obinutuzumab became the first FDA-approved therapy for primary MN in November 2026. Anti-CD20 therapy is now first line for most patients who need immunosuppression.',
+drugs:[
+{n:'Obinutuzumab',b:'Gazyva · Genentech/Roche',s:'full',st:'Approved, Nov 2026',ind:'Induce remission of proteinuria in adults with primary MN at risk of progression',dose:'1,000 mg IV at day 1, week 2, week 24, week 26. Retreat with 2 x 1,000 mg two weeks apart, at least 16 weeks after last dose',safe:'Boxed warning HBV reactivation, PML. Premedicate; infusion reactions, neutropenia',acc:'Infusion center; Genentech Access Solutions',mon:'CBC with diff before each dose and 1 and 3 months after (late neutropenia); IgG every 6 months; HBV DNA if anti-HBc positive; anti-PLA2R and UPCR at 3 and 6 months',u:GAZ},
+{n:'Rituximab',b:'Rituxan and biosimilars',s:'off',st:'Off-label',ind:'KDIGO 2021 first-line option for moderate to high risk MN',dose:'1 g IV days 1 and 15, or 375 mg/m2 weekly x 4',safe:'Boxed warning HBV, PML, infusion reactions',acc:'Prior auth; check biosimilar preference',mon:'CBC and IgG at 3 and 6 months; HBV DNA if anti-HBc positive; anti-PLA2R and UPCR at 3 and 6 months; CD19 count optional',u:DM('RITUXIMAB')}],
+algo:['All: max RASi, BP, sodium restriction; anticoagulate if albumin low and bleeding risk acceptable.','Low risk (normal eGFR, UPCR under 3.5, albumin above 3.0): supportive care 6 months, watch anti-PLA2R.','Moderate to high risk: anti-CD20 first line (obinutuzumab on label, or rituximab); CNI is an alternative.','Very high risk or falling eGFR: cyclophosphamide plus steroids (modified Ponticelli).','Recheck anti-PLA2R and UPCR at 3 and 6 months; no response by 6 to 12 months, switch class.'],
+trials:[['MAJESTY','Obinutuzumab vs tacrolimus, 142 adults','Complete remission at week 104: 37% vs 6%'],['MENTOR','Rituximab vs cyclosporine, 130 adults','Remission at 24 months: 60% vs 20%'],['STARMEN','Tacrolimus-rituximab vs cyclophosphamide-steroids','Remission at 24 months: 58% vs 84%'],['RI-CYCLO','Rituximab vs cyclophosphamide-steroids','Complete remission at 12 months: 16% vs 32% (not significant)']],
+check:[['Obinutuzumab','ICD-10 N04.2 (or N06.2)','HBsAg, anti-HBc; HBV DNA if core positive','CBC with diff, IgG, anti-PLA2R','Inactivated vaccines 2+ weeks before; no live vaccines','Premedication: steroid, acetaminophen, diphenhydramine; PJP prophylaxis per practice','Book infusions day 1, week 2, 24, 26'],['Rituximab','Same HBV and baseline labs','Prior auth citing KDIGO 2021 and MENTOR']],
+pipe:'Felzartamab (anti-CD38) in phase 3 PROMINENT vs tacrolimus, readout 2029; CD19 CAR-T for refractory disease.'},
+{id:'c3g',t:'C3G and IC-MPGN',lead:'Two complement inhibitors are approved: oral iptacopan for adult C3G and subcutaneous pegcetacoplan for C3G and primary IC-MPGN from age 12, including post-transplant recurrence.',
+drugs:[
+{n:'Iptacopan',b:'Fabhalta · Novartis',s:'full',st:'Approved, Mar 2025',ind:'Adults with C3G, to reduce proteinuria',dose:'200 mg PO BID',safe:'Fabhalta REMS; meningococcal, pneumococcal, Hib vaccines 2+ weeks before',acc:'Novartis Patient Support; specialty pharmacy',mon:'Infection signs at every visit; meningococcal boosters per ACIP; lipids at 3 months; UPCR, eGFR, C3 every 3 months',u:DM('FABHALTA')},
+{n:'Pegcetacoplan',b:'Empaveli · Apellis',s:'full',st:'Approved, July 2025',ind:'C3G or primary IC-MPGN, age 12+, including post-transplant recurrence',dose:'1,080 mg SC infusion twice weekly (weight-based load in small adolescents)',safe:'Boxed warning encapsulated infections; Empaveli REMS with vaccines',acc:'ApellisAssist; specialty pharmacy',mon:'Infection signs and infusion sites at every visit; boosters per ACIP; UPCR, eGFR, C3 every 3 months; adherence to twice-weekly dosing',u:DM('EMPAVELI')}],
+algo:['Exclude monoclonal gammopathy and infection-related GN; send complement studies, C3NeF, factor H/I genetics.','All: max RASi, BP and lipid control, SGLT2i.','Persistent proteinuria above 1 g/d or active inflammation: complement inhibitor (MMF plus steroids was the prior standard). Pegcetacoplan for IC-MPGN, adolescents, transplant recurrence.','Rapidly progressive crescentic disease: steroids plus cyclophosphamide or MMF, often with complement blockade.'],
+trials:[['VALIANT','Pegcetacoplan vs placebo, 124 patients age 12+','UPCR -68% at 26 weeks; 71% cleared C3c staining'],['APPEAR-C3G','Iptacopan vs placebo, 74 adults','UPCR -35% at 6 months, sustained at 12']],
+check:[['Iptacopan','ICD-10 N0x.A (e.g. N05.A); DDD N0x.6','Enroll in Fabhalta REMS; vaccines 2+ weeks before','SPEP, immunofixation, free light chains','Baseline lipids; safety card'],['Pegcetacoplan','Enroll in Empaveli REMS; same vaccines','Weight for adolescent dosing','Pump or on-body injector training via ApellisAssist']],
+pipe:'Iptacopan in primary IC-MPGN (APPARENT, phase 3) and in adolescents with C3G.'},
+{id:'ln',t:'Lupus nephritis',lead:'Three add-on agents are approved on top of standard therapy: belimumab, voclosporin and obinutuzumab. KDIGO 2024 favors combination induction for class III/IV.',
+drugs:[
+{n:'Obinutuzumab',b:'Gazyva · Genentech/Roche',s:'full',st:'Approved, Oct 2025',ind:'Adults with active LN receiving standard therapy',dose:'1,000 mg IV at day 1, week 2, week 24, week 26, then every 6 months; 90-minute infusions from dose 2',safe:'Boxed warning HBV, PML. Premedicate: methylprednisolone 80 mg, acetaminophen, antihistamine',acc:'Infusion center; Genentech Access Solutions',mon:'CBC with diff before each dose and 1 and 3 months after; IgG every 6 months; HBV DNA if anti-HBc positive; UPCR, C3/C4, dsDNA every 3 months',u:GAZ},
+{n:'Belimumab',b:'Benlysta · GSK',s:'full',st:'Approved, Dec 2020',ind:'Active LN on standard therapy, age 5+',dose:'IV 10 mg/kg weeks 0, 2, 4, then every 4 weeks; or SC 400 mg weekly x 4, then 200 mg weekly',safe:'Infections; depression and suicidality warning',acc:'IV buy-and-bill or SC via specialty pharmacy',mon:'Mood and suicidality at each visit; infections; IgG optional; UPCR and complement every 3 months',u:DM('BENLYSTA')},
+{n:'Voclosporin',b:'Lupkynis · Aurinia',s:'full',st:'Approved, Jan 2021',ind:'Adults with active LN, with background immunosuppression',dose:'23.7 mg PO BID with MMF and low-dose steroids. Avoid if eGFR 45 or less unless benefit outweighs risk',safe:'Boxed warning malignancy, infection; nephrotoxicity, BP, CYP3A interactions',acc:'Specialty pharmacy; Aurinia Alliance',mon:'eGFR every 2 weeks for the first month, then every 4 weeks; hold or reduce if eGFR falls more than 30%; BP, K, Mg each visit',u:DM('LUPKYNIS')}],
+algo:['All: hydroxychloroquine, RASi for proteinuria, BP and CV risk care.','Active class III/IV: steroids (taper to 5 mg/d or less by 6 months) plus one of: MPAA alone; low-dose IV cyclophosphamide; belimumab plus MPAA or cyclophosphamide; MPAA plus voclosporin or tacrolimus (eGFR preserved); obinutuzumab plus MPAA (EULAR 2025).','Class V nephrotic: steroids plus MPAA, CNI, rituximab or cyclophosphamide.','Maintain 3 to 5 years total.'],
+trials:[['REGENCY','Obinutuzumab vs placebo on MMF/steroids, 271 adults','Complete renal response 46% vs 33% at week 76'],['AURORA 1','Voclosporin vs placebo on MMF/steroids, 357 adults','Complete renal response 41% vs 23% at 52 weeks'],['BLISS-LN','Belimumab vs placebo on standard therapy, 448 adults','Renal response 43% vs 32% at 104 weeks']],
+check:[['Obinutuzumab','ICD-10 M32.14','HBsAg, anti-HBc; CBC, IgG, complement, dsDNA, UPCR','Inactivated vaccines 2+ weeks before','Premedication; PJP prophylaxis per practice'],['Belimumab','Screen depression history','IV vs SC route','Background MMF or cyclophosphamide'],['Voclosporin','eGFR (avoid 45 or less), BP, K','Review CYP3A drugs','MMF plus steroids background; no cyclophosphamide']],
+pipe:'Anifrolumab (phase 3 LN), ianalumab, telitacicept, CD19 CAR-T.'},
+{id:'anca',t:'ANCA vasculitis and aHUS',lead:'Avacopan remains on the US market under an FDA proposal to withdraw approval (Apr 2026); the EU revoked it in Aug 2026. In aHUS, C5 inhibition stays standard and two eculizumab biosimilars are available.',
+drugs:[
+{n:'Avacopan',b:'Tavneos · Amgen',s:'warn',st:'FDA proposed withdrawal, Apr 2026',ind:'Adjunct for severe active GPA/MPA (approved 2021). FDA cites manipulated trial analyses and fatal liver injury; hearing requested, no final decision',dose:'30 mg PO BID with food',safe:'LFTs baseline, every 4 weeks x 6 months; stop if vanishing bile duct syndrome suspected',acc:'Specialty pharmacy; docket FDA-2026-N-1321',mon:'LFTs at baseline, every 4 weeks for 6 months (every 2 weeks x 3 months if Japanese descent), then as indicated; pause if ALT/AST above 3x ULN; stop if VBDS suspected',u:'https://www.fda.gov/drugs/drug-alerts-and-statements/cder-proposes-withdraw-approval-tavneos'},
+{n:'Rituximab (AAV)',b:'Rituxan and biosimilars',s:'full',st:'Approved for GPA/MPA',ind:'Induction and maintenance of GPA/MPA',dose:'375 mg/m2 weekly x 4 (or 1 g x 2); maintenance 500 mg every 6 months',safe:'Boxed warning HBV, PML; PJP prophylaxis',acc:'Infusion center; prior auth',mon:'CBC and IgG before each maintenance dose; ANCA titer and urinalysis every 3 months; PJP prophylaxis during induction',u:DM('RITUXIMAB')},
+{n:'Ravulizumab',b:'Ultomiris · Alexion',s:'full',st:'aHUS, 2019',ind:'aHUS, adult and pediatric',dose:'Weight-based IV load, then every 8 weeks (every 4 under 20 kg)',safe:'Boxed warning meningococcal infection; Ultomiris REMS',acc:'Infusion or home; Alexion OneSource',mon:'CBC, LDH, haptoglobin, creatinine weekly during loading, then every 1 to 3 months; infection signs; dose on time to avoid breakthrough TMA',u:DM('ULTOMIRIS')},
+{n:'Eculizumab and biosimilars',b:'Soliris · Bkemv · Epysqli',s:'full',st:'aHUS; biosimilars 2024',ind:'aHUS to inhibit complement-mediated TMA',dose:'Adults 900 mg IV weekly x 4, then 1,200 mg every 2 weeks',safe:'Each product has its own REMS; meningococcal vaccines',acc:'Infusion; check payer biosimilar preference',mon:'CBC, LDH, haptoglobin, creatinine weekly during loading, then every 1 to 3 months; infection signs; dosing interval adherence',u:DM('SOLIRIS')}],
+algo:['AAV induction: steroids (PEXIVAS reduced taper) plus rituximab or cyclophosphamide; both for severe kidney disease.','Plasma exchange only for creatinine above about 3.4 mg/dL, dialysis, or alveolar hemorrhage with hypoxemia.','Maintain with rituximab 18 months to 4 years.','aHUS: send ADAMTS13 and complement genetics, but start C5 blockade without waiting. Consider stopping after 6 to 12 months if no high-risk variant.'],
+trials:[['PEXIVAS','Plasma exchange; reduced vs standard steroids, 704 patients','No benefit of plasma exchange; reduced steroids non-inferior, fewer infections'],['RAVE','Rituximab vs cyclophosphamide/azathioprine','Remission 64% vs 53% at 6 months; better in relapsing disease'],['MAINRITSAN','Rituximab vs azathioprine maintenance','Major relapse 5% vs 29% at 28 months'],['ADVOCATE (disputed)','Avacopan vs prednisone taper','Sustained remission 66% vs 55% at 52 weeks as originally reported']],
+check:[['Rituximab for AAV','ICD-10 GPA M31.31, MPA M31.7','HBV serologies, IgG, CBC','PJP prophylaxis'],['Avacopan','Document shared decision given pending withdrawal','LFT schedule; CYP3A4 review'],['C5 inhibitors','ICD-10 D59.3- (D59.32 hereditary)','Enroll in product REMS','MenACWY and MenB 2+ weeks before, or antibiotics','ADAMTS13, genetics, Shiga toxin before first dose']],
+pipe:'aHUS: iptacopan (APPELHUS, phase 3) and crovalimab (SC C5).'},
+{id:'podo',t:'FSGS, MCD, Alport, APOL1',lead:'Two podocytopathy approvals came in 2026: sparsentan for non-nephrotic FSGS and obinutuzumab for relapsing childhood nephrotic syndrome. Inaxaplin for APOL1 disease has interim data due early 2027.',
+drugs:[
+{n:'Sparsentan (FSGS)',b:'Filspari · Travere',s:'full',st:'Full approval, Apr 2026',ind:'Reduce proteinuria in patients 8+ with FSGS without nephrotic syndrome',dose:'Over 50 kg: 400 mg x 14 days, then 800 mg. 50 kg or less: 200 mg x 14 days, then 400 mg',safe:'Filspari REMS; LFTs every 3 months; stop ACEi/ARB',acc:'Travere TotalCare 833-345-7727',mon:'ALT, AST, bilirubin before start and every 3 months (REMS); K, eGFR, BP at 2 to 4 weeks, then every 3 months; UPCR every 3 months',u:FIL},
+{n:'Obinutuzumab (nephrotic syndrome)',b:'Gazyva · Genentech',s:'full',st:'Approved, Sept 2026',ind:'Reduce relapse in patients 2+ with frequently relapsing or steroid-dependent childhood-onset nephrotic syndrome, in complete remission',dose:'45 kg+: 1,000 mg IV; under 45 kg: 20 mg/kg. Day 1, week 2, 24, 26. Taper steroids off',safe:'Boxed warning HBV, PML; premedicate',acc:'Genentech Access Solutions',mon:'CBC with diff before each dose and 1 and 3 months after; IgG every 6 months; urine dipstick at home for relapse; growth in children',u:GAZ},
+{n:'Inaxaplin',b:'VX-147 · Vertex',s:'inv',st:'Investigational',ind:'APOL1-mediated kidney disease (two risk alleles)',dose:'45 mg PO daily in AMPLITUDE',safe:'Phase 2b: UACR -43% at 13 weeks',acc:'Trial enrollment only',mon:'Per trial protocol; transaminases were raised in some phase 2 patients',u:'https://www.hcplive.com/view/inaxaplin-cuts-proteinuria-in-broader-apol1-kidney-disease-population'}],
+algo:['FSGS: classify as primary, genetic, maladaptive or secondary; genetic testing if steroid-resistant, familial or young.','Primary FSGS: high-dose steroids up to 16 weeks, then CNI if resistant.','Genetic or maladaptive, non-nephrotic: supportive care plus sparsentan and SGLT2i.','MCD or childhood nephrotic syndrome with frequent relapse: obinutuzumab (on label, age 2+), rituximab, CNI, MMF or cyclophosphamide.','Alport: RASi early, add SGLT2i. APOL1: refer to inaxaplin trials.'],
+trials:[['INShore','Obinutuzumab vs MMF, 85 patients age 2 to 25','Sustained remission 95.5% vs 73.2% at 52 weeks'],['DUPLEX','Sparsentan vs irbesartan, 371 patients','Proteinuria -46% vs -30% at week 108; eGFR slope not different'],['AMPLIFIED','Inaxaplin single arm, 41 adults','UACR -43% at 13 weeks (modest proteinuria)']],
+check:[['Sparsentan for FSGS','ICD-10 N0x.1 (e.g. N04.1, N06.1)','Confirm non-nephrotic; weight band','REMS; LFTs; pregnancy test','Stop ACEi/ARB'],['Obinutuzumab for nephrotic syndrome','ICD-10 N04.0 for MCD','Confirm complete remission','HBV serologies, CBC, IgG; vaccines','Weight-based dose; premedication; steroid taper plan']],
+pipe:'Inaxaplin interim early 2027; obinutuzumab in adult FSGS and MCD; Alport: ERAs and setanaxib.'},
+{id:'adpkd',t:'ADPKD',lead:'Tolvaptan is still the only disease-modifying ADPKD drug, now available as generics under a shared REMS.',
+drugs:[{n:'Tolvaptan',b:'Jynarque · Otsuka; generics (Teva, Lupin)',s:'full',st:'Approved; generics available',ind:'Slow kidney function decline in adults at risk of rapidly progressing ADPKD',dose:'45 mg on waking + 15 mg 8 hours later; titrate weekly to 60/30, then 90/30',safe:'Shared tolvaptan REMS. LFTs baseline, weeks 2 and 4, monthly x 18 months, then every 3 months',acc:'TolvaptanADPKDSharedREMS.com, 866-244-9446',mon:'ALT, AST, bilirubin before start, weeks 2 and 4, monthly for 18 months, then every 3 months; stop if above 2x ULN; sodium and thirst early on',u:'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=808a9a1f-2f58-4677-9127-e749ad007094'}],
+algo:['Find rapid progressors: Mayo class 1C to 1E, PROPKD above 6, or eGFR loss 3+ mL/min/yr.','All: BP control (110/75 or lower if 18 to 49 with eGFR above 60), ACEi/ARB, water, low sodium.','Rapid progressors with eGFR 25+: tolvaptan if they accept polyuria and liver monitoring.'],
+trials:[['TEMPO 3:4','Tolvaptan vs placebo, 1,445 adults','TKV growth 2.8% vs 5.5% per year'],['REPRISE','Tolvaptan vs placebo, eGFR 25 to 65','eGFR decline 1.3 mL/min less over 1 year']],
+check:[['Tolvaptan','ICD-10 Q61.2','Document rapid progression (Mayo class, TKV)','Enroll in shared REMS; baseline LFTs, sodium','CYP3A review; counsel on polyuria','Ask payer if generic is required']],
+pipe:'Farabursen (anti-miR-17, phase 3); VX-407 (phase 2a); CLS-628 (phase 2); bempedoic acid (phase 2).'},
+{id:'k',t:'Hyperkalemia',lead:'Patiromer and sodium zirconium cyclosilicate mainly keep patients on RASi, MRAs and sparsentan.',
+drugs:[
+{n:'Patiromer',b:'Veltassa · CSL Vifor',s:'full',st:'Approved',ind:'Hyperkalemia; onset about 7 hours',dose:'8.4 g daily, titrate by 8.4 g weekly to 25.2 g',safe:'Hypomagnesemia; separate other drugs by 3 hours',acc:'Retail or specialty pharmacy; copay card',mon:'K and Mg at 1 week after start or dose change, then monthly until stable',u:DM('VELTASSA')},
+{n:'Sodium zirconium cyclosilicate',b:'Lokelma · AstraZeneca',s:'full',st:'Approved',ind:'Hyperkalemia; onset about 1 hour',dose:'10 g TID up to 48 hours, then 5 to 15 g daily; dialysis 5 g on non-dialysis days',safe:'Edema (sodium load); separate pH-dependent drugs by 2 hours',acc:'Retail pharmacy; copay card',mon:'K at 1 week after start or dose change; weight and edema (sodium load); in dialysis, K before sessions',u:DM('LOKELMA')}],
+algo:['K 5.0 to 5.5 on RASi/MRA: stop K-raising drugs, add diuretic, start SGLT2i, then a binder to keep full-dose RASi.','K above 5.5 to 6.0: binder plus temporary RASi reduction; recheck in 1 week.','K above 6.0 or ECG changes: acute care first; SZC is fastest.'],
+trials:[['DIAMOND','Patiromer vs placebo, 878 HFrEF patients','Lower K; more kept on MRA'],['AMBER','Patiromer vs placebo, resistant HTN and CKD','Still on spironolactone 86% vs 66%']],
+check:[['Binder','ICD-10 E87.5','Baseline K, Mg, Na; volume status','Name the RASi/MRA being protected for prior auth','Recheck K in 1 week']],pipe:''},
+{id:'anemia',t:'Anemia of CKD',lead:'Vadadustat is the only HIF-PH inhibitor on the US market, and only for patients on dialysis 3+ months; daprodustat was withdrawn in 2024.',
+drugs:[
+{n:'Vadadustat',b:'Vafseo · Akebia',s:'full',st:'Approved, Mar 2024 (dialysis only)',ind:'Anemia of CKD in adults on dialysis at least 3 months',dose:'300 mg PO daily; titrate by 150 mg no more than every 4 weeks to Hb 10 to 11',safe:'Boxed warning death, MI, stroke, VTE, access thrombosis; hepatotoxicity',acc:'Dialysis organization or specialty pharmacy',mon:'Hb every 2 weeks until stable, then monthly; LFTs monthly for 6 months; BP each visit; hold if Hb above 11',u:DM('VAFSEO')},
+{n:'ESAs',b:'Epogen, Retacrit, Aranesp, Mircera',s:'full',st:'Standard',ind:'Anemia of CKD, dialysis and non-dialysis',dose:'Per label, to Hb 10 to 11.5',safe:'Boxed warning: death, CV events, stroke at higher Hb',acc:'Buy-and-bill; dialysis bundle',mon:'Hb every 2 to 4 weeks during titration, then monthly; iron studies every 3 months; BP',u:DM('ARANESP')},
+{n:'Ferric citrate',b:'Auryxia · Akebia',s:'full',st:'Approved',ind:'Iron-deficiency anemia in non-dialysis CKD; hyperphosphatemia on dialysis',dose:'1 tablet TID with meals',safe:'GI effects; iron overload',acc:'Retail or specialty pharmacy',mon:'Iron studies (TSAT, ferritin) every 3 months; phosphorus',u:DM('AURYXIA')}],
+algo:['Replete iron first if TSAT 30% or less and ferritin 500 or less; exclude B12, folate, bleeding.','ESA when Hb under 10 and symptoms justify; target 10 to 11.5.','On dialysis, ESA-hyporesponsive or wanting oral: vadadustat; avoid with recent CV events or cancer.'],
+trials:[['INNO2VATE','Vadadustat vs darbepoetin, dialysis','Non-inferior for MACE and Hb'],['PRO2TECT','Vadadustat vs darbepoetin, non-dialysis','Missed MACE non-inferiority'],['PIVOTAL','Proactive vs reactive IV iron, new HD','Proactive non-inferior, less ESA'],['TREAT','Darbepoetin to Hb 13 vs placebo','No benefit; stroke doubled']],
+check:[['Vadadustat','ICD-10 D63.1 plus N18 stage','Confirm dialysis 3+ months','Baseline LFTs, BP, iron studies','Coordinate ESA stop with dialysis unit']],pipe:''},
+{id:'dkd',t:'Diabetic kidney disease',lead:'RASi, SGLT2 inhibitors, finerenone and semaglutide all protect the kidney in diabetes. Finerenone gained a type 1 diabetes indication in September 2026.',
+drugs:[
+{n:'Finerenone',b:'Kerendia · Bayer',s:'full',st:'T2D 2021; T1D Sept 2026',ind:'CKD with type 2 diabetes; CKD with type 1 diabetes to reduce UACR; HF with LVEF 40%+',dose:'10 mg if eGFR 25 to 59, 20 mg if 60+; titrate by K at 4 weeks',safe:'Hyperkalemia; start only if K 5.0 or below',acc:'Retail; Bayer copay program',mon:'K and eGFR at 4 weeks after start or dose change, then every 4 months; hold if K above 5.5',u:DM('KERENDIA')},
+{n:'Semaglutide',b:'Ozempic · Novo Nordisk',s:'full',st:'Approved, Jan 2025',ind:'Reduce kidney worsening, ESKD and CV death in T2D with CKD',dose:'0.25 mg SC weekly, titrate to 1 mg',safe:'GI effects; retinopathy; pancreatitis',acc:'Retail; savings card',mon:'Weight, GI tolerance, A1c every 3 months; retinal exam if retinopathy; UACR and eGFR',u:DM('OZEMPIC')},
+{n:'SGLT2 inhibitors',b:'Farxiga, Jardiance, Invokana',s:'full',st:'Approved',ind:'CKD at risk of progression (dapagliflozin, empagliflozin), with or without diabetes',dose:'Dapagliflozin 10 mg or empagliflozin 10 mg daily',safe:'Genital infection; euglycemic DKA (hold when ill or before surgery)',acc:'Retail; generic dapagliflozin',mon:'eGFR and volume status at 2 to 4 weeks (dip up to 30% expected); genital infections; hold when acutely ill',u:DM('FARXIGA')}],
+algo:['T2D with CKD: max RASi if albuminuric plus SGLT2i (eGFR 20+).','UACR 30+ with K 5.0 or below: add finerenone.','Add semaglutide for glucose, weight, kidney and CV protection.','T1D with CKD: RASi, then finerenone for albuminuria (no SGLT2i).'],
+trials:[['FINE-ONE','Finerenone vs placebo, 242 adults with T1D','UACR -28% at 6 months'],['FLOW','Semaglutide vs placebo, 3,533 adults with T2D','24% lower kidney composite'],['FIDELITY','Finerenone vs placebo, about 13,000 with T2D','Kidney HR 0.82, CV HR 0.86'],['CONFIDENCE','Finerenone + empagliflozin vs each alone','Combination UACR about -52%']],
+check:[['Finerenone','ICD-10 E11.22 or E10.22 plus N18 stage','K 5.0 or below, eGFR 25+','UACR above 30 on max RASi','Stop strong CYP3A4 inhibitors','K and eGFR at 4 weeks']],pipe:''}];
+const MON=[['Sparsentan','LFTs and bilirubin every 3 months (REMS); K and eGFR at 2 to 4 weeks','ALT/AST above 3x ULN: interrupt per label'],['Atrasentan','LFTs, weight, edema, Hb','Fluid retention: diuretic'],['Nefecon','Glucose, BP, weight monthly','Treat hyperglycemia or BP'],['Iptacopan / pegcetacoplan','Infection signs; lipids; vaccine boosters','Fever: urgent evaluation, antibiotics'],['C5 inhibitors','CBC, LDH, haptoglobin, creatinine','Recurrent TMA: check dose timing'],['Sibeprenlimab','Infections every 3 months','Serious infection: hold'],['Atacicept','IgG at baseline, 3 and 6 months, then every 6','Low IgG with infections: hold'],['Obinutuzumab / rituximab','CBC before each dose and 1 and 3 months after; IgG every 6 months','Neutrophils under 1,000: delay; IgG under 400 with infections: consider IVIG'],['Voclosporin','eGFR every 2 weeks x 1 month, then every 4 weeks','eGFR drop over 30%: hold or reduce'],['Avacopan','LFTs every 4 weeks x 6 months','ALT/AST above 3x ULN: pause; VBDS: stop'],['Tolvaptan','LFTs weeks 2, 4, monthly x 18 months, then every 3','ALT/AST above 2x ULN: stop, repeat in 48 to 72 hours'],['Finerenone','K and eGFR at 4 weeks, then every 4 months','K above 5.5: hold'],['SGLT2 inhibitors','eGFR, volume at 2 to 4 weeks','eGFR dip up to 30% is expected']];
+
+const P=s=>'<p class="pill '+s.s+'">'+esc(s.st)+'</p>';
+const card=d=>'<article class="card" data-k="'+esc((d.n+' '+d.b+' '+d.ind).toLowerCase())+'"><h4>'+esc(d.n)+'</h4><p class="brand">'+esc(d.b)+'</p>'+P(d)+'<dl><dt>For</dt><dd>'+esc(d.ind)+'</dd><dt>Dose</dt><dd>'+esc(d.dose)+'</dd><dt>Safety</dt><dd>'+esc(d.safe)+'</dd><dt>Monitor</dt><dd>'+esc(d.mon||'')+'</dd><dt>Get it</dt><dd>'+esc(d.acc)+'</dd></dl><a class="lbl" href="'+esc(d.u)+'">Label</a></article>';
+const sec=x=>'<section id="'+x.id+'" data-k="'+esc(x.t.toLowerCase())+'"><h2>'+esc(x.t)+'</h2><p class="lead">'+esc(x.lead)+'</p><div class="grid">'+x.drugs.map(card).join('')+'</div>'+
+'<h3>How to choose</h3><ol class="steps">'+x.algo.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ol>'+
+'<details><summary>Key trials</summary>'+x.trials.map(t=>'<div class="trial" data-k="'+esc(t.join(' ').toLowerCase())+'"><b>'+esc(t[0])+'</b><span>'+esc(t[1])+'</span><div>'+esc(t[2])+'</div></div>').join('')+'</details>'+
+'<details><summary>Before you order</summary><div class="ck">'+x.check.map(c=>'<h5>'+esc(c[0])+'</h5><ul class="check">'+c.slice(1).map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>').join('')+'</div></details>'+
+(x.pipe?'<p class="note"><b>Pipeline:</b> '+esc(x.pipe)+'</p>':'')+'</section>';
+const main=document.getElementById('main');
+document.getElementById('tl').innerHTML=TL.map(r=>'<div><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></div>').join('');
+document.getElementById('watch').innerHTML=WATCH.map(w=>'<li>'+esc(w)+'</li>').join('');
+main.insertAdjacentHTML('beforeend',D.map(sec).join('')+'<section id="monitor" data-k="monitoring"><h2>Monitoring after starting</h2><p class="lead">Liver panels for sparsentan, avacopan and tolvaptan are label-mandated; other frequencies are common practice.</p><div class="grid">'+MON.map(m=>'<article class="card" data-k="'+esc(m.join(' ').toLowerCase())+'"><h4>'+esc(m[0])+'</h4><dl><dt>Check</dt><dd>'+esc(m[1])+'</dd><dt>Act</dt><dd>'+esc(m[2])+'</dd></dl></article>').join('')+'</div></section>');
+const nav=[['recent','Recent'],...D.map(x=>[x.id,x.t]),['monitor','Monitoring']];
+document.getElementById('chips').innerHTML=nav.map(n=>'<a href="#'+n[0]+'">'+esc(n[1])+'</a>').join('');
+const q=document.getElementById('q');
+q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();
+document.querySelectorAll('main section').forEach(s=>{if(s.id==='recent'){s.classList.toggle('hide',!!v);return}
+const items=s.querySelectorAll('.card,.trial');let any=!v||s.dataset.k.includes(v);
+items.forEach(c=>{const m=!v||s.dataset.k.includes(v)||c.dataset.k.includes(v);c.classList.toggle('hide',!m);if(m)any=true});
+s.querySelectorAll('details').forEach(d=>{if(v&&[...d.querySelectorAll('.trial')].some(t=>!t.classList.contains('hide'))&&!s.dataset.k.includes(v))d.open=true});
+s.classList.toggle('hide',!any)})});
+}
+</script>
+</body>
+</html>
