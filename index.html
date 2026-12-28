@@ -76,7 +76,7 @@ footer{padding-block:24px 40px}
 <header class="hero"><div class="wrap">
 <h1>Kidney therapies pocket guide</h1>
 <p>Newer agents by disease: who gets them, the dose, the safety program, and how to get them. Tap a disease below or search any drug.</p>
-<p class="meta">Updated Dec 21, 2026. Full version with diagrams and sources: <a href="https://claude.ai/artifact/54nrsN9vRzyKrpwEsAFKyk">Newer therapies for glomerular disease</a>. Verify against the current label before prescribing.</p>
+<p class="meta">Updated Dec 28, 2026. Full version with diagrams and sources: <a href="https://claude.ai/artifact/54nrsN9vRzyKrpwEsAFKyk">Newer therapies for glomerular disease</a>. Verify against the current label before prescribing.</p>
 </div></header>
 <div class="bar"><div class="wrap">
 <input id="q" type="search" placeholder="Search drug, brand, disease or trial" aria-label="Search" autocomplete="off">
@@ -96,6 +96,8 @@ const DM=q=>'https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&quer
 const GAZ='https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/125486s042lbl.pdf';
 const FIL='https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=d7354af1-f304-f4d9-e053-2995a90ab219&type=display';
 const TL=[
+['Dec 2026','Lorundrostat (Lohypto): uncontrolled hypertension, add-on'],
+['Dec 2026','Atacicept (Trutakna): sBLA for full IgAN approval accepted, PDUFA May 3, 2027'],
 ['May 2026','Baxdrostat (Baxfendy): uncontrolled hypertension, add-on'],
 ['Nov 2026','Obinutuzumab (Gazyva): primary membranous nephropathy'],
 ['Sept 2026','Obinutuzumab (Gazyva): childhood nephrotic syndrome, age 2+'],
@@ -115,7 +117,7 @@ const TL=[
 ['Nov 2023','Taurolidine/heparin (DefenCath): HD catheter infections'],
 ['Oct 2023','Tenapanor (Xphozah): hyperphosphatemia on dialysis'],
 ['June 2023','Letermovir (Prevymis): CMV prophylaxis, kidney transplant']];
-const WATCH=['Imlifidase (transplant desensitization): CRL Dec 18, 2026 (third-party plant compliance); resubmission pending','Lorundrostat (hypertension): FDA action Dec 22, 2026','Povetacicept for IgAN: FDA action Feb 2027','Sibeprenlimab full approval: Apr 2027','Atacicept full-approval filing: Q4 2026','Inaxaplin (APOL1) interim data: early 2027','Avacopan: final FDA decision on withdrawal'];
+const WATCH=['Imlifidase (transplant desensitization): CRL Dec 18, 2026 (third-party plant compliance); resubmission pending','Lorundrostat (Lohypto): U.S. launch expected early Jan 2027','Povetacicept for IgAN: FDA action Feb 2027','Sibeprenlimab full approval: Apr 2027','Atacicept full approval (sBLA, priority review): PDUFA May 3, 2027','Inaxaplin (APOL1) interim data: early 2027','Avacopan: final FDA decision on withdrawal'];
 const D=[
 {id:'igan',t:'IgA nephropathy',lead:'Six agents carry a US IgAN indication. Nefecon, sparsentan and iptacopan have full approval tied to kidney function; atrasentan, sibeprenlimab and atacicept are accelerated approvals on proteinuria.',
 drugs:[
@@ -216,11 +218,11 @@ drugs:[
 algo:['Exclude other causes (skin, liver, drugs, high PTH).','Optimize Kt/V, phosphate, PTH; emollients for xerosis.','Persistent moderate to severe itch on HD: difelikefalin; document baseline WI-NRS.','Off-label alternatives: gabapentin or pregabalin (renal dosing), UVB.'],
 trials:[['KALM-1','Difelikefalin vs placebo, 378 HD patients','3-point itch drop 49% vs 28% at 12 weeks'],['KALM-2','Difelikefalin vs placebo, 473 HD patients','4-point itch drop 37% vs 26%']],
 check:[['Difelikefalin','ICD-10 L29.8 with Z99.2, N18.6','On HD, age 18+','Baseline WI-NRS','Other causes excluded','Fall-risk counseling']],pipe:''},
-{id:'htn',t:'Resistant hypertension',lead:'Two new classes: aprocitentan (Tryvio, 2024; REMS removed 2025) and the first aldosterone synthase inhibitor, baxdrostat (Baxfendy, May 2026). Lorundrostat decision is due Dec 22, 2026.',
+{id:'htn',t:'Resistant hypertension',lead:'Two new classes: aprocitentan (Tryvio, 2024; REMS removed 2025) and the first aldosterone synthase inhibitor, baxdrostat (Baxfendy, May 2026). Lorundrostat (Lohypto) was approved Dec 21, 2026.',
 drugs:[
 {n:'Baxdrostat',b:'Baxfendy · AstraZeneca',s:'full',st:'Approved, May 2026',ind:'Add-on for adults with BP not controlled on other antihypertensives',dose:'2 mg PO daily; 1 mg if higher risk of hyperkalemia or hyponatremia',safe:'Hyperkalemia; hyponatremia; starting at eGFR under 45 not established',acc:'Retail; expect prior authorization',mon:'K and Na before start and periodically; more often if 65+, diabetes, CKD or K-raising drugs',u:'https://www.drugs.com/pro/baxfendy.html'},
 {n:'Aprocitentan',b:'Tryvio · Idorsia',s:'warn',st:'Approved, Mar 2024; REMS removed Mar 2025',ind:'Add-on for hypertension not controlled on other drugs',dose:'12.5 mg PO daily',safe:'Boxed warning embryo-fetal toxicity; edema 9% (more in CKD); Hb drop; hepatotoxicity; not for eGFR under 15 or dialysis',acc:'Retail; no REMS',mon:'Pregnancy test before start; Hb, LFTs, weight and edema periodically',u:DM('TRYVIO')},
-{n:'Lorundrostat',b:'Mineralys',s:'inv',st:'FDA decision Dec 22, 2026',ind:'Sought: adults with hypertension, with other antihypertensives',dose:'Studied 50 mg daily, titrated to 100 mg',safe:'Hyperkalemia expected as class effect',acc:'Not yet available',mon:'Not yet available',u:'https://ir.mineralystx.com/news-events/press-releases/detail/93/mineralys-therapeutics-announces-fda-acceptance-of-nda-for'}],
+{n:'Lorundrostat',b:'Lohypto · Mineralys',s:'full',st:'Approved Dec 21, 2026',ind:'Adults with hypertension not adequately controlled on other antihypertensives, used with them',dose:'50 mg daily; start 25 mg if high hyperkalemia/hyponatremia risk or eGFR 30 to <60; titrate to 50 mg after 4 weeks (eGFR 45+). Not established below eGFR 30',safe:'Hyperkalemia, hyponatremia, hypotension. May raise P-gp substrates (e.g. digoxin)',acc:'U.S. launch expected early Jan 2027',mon:'K and Na at baseline and periodically; more often if age 65+, impaired renal function or diabetes',u:'https://www.hcplive.com/view/fda-approves-lorundrostat-lohypto-for-hypertension'}],
 algo:['Confirm true resistance: home or ambulatory BP, adherence, NSAIDs; screen for primary aldosteronism.','Target SBP under 120 in CKD when tolerated (KDIGO 2021).','Optimize RASi, CCB, thiazide-like diuretic (chlorthalidone works at eGFR 15 to 30).','Fourth drug: spironolactone if K and eGFR allow (binder if needed).','Still uncontrolled or MRA not tolerated: baxdrostat (eGFR 45+) or aprocitentan (avoid with HF or NT-proBNP 500+).'],
 trials:[['BaxHTN','Baxdrostat 1 or 2 mg vs placebo, 794 adults','SBP -8.7 and -9.8 mm Hg vs placebo at 12 weeks'],['PRECISION','Aprocitentan vs placebo, 730 adults on 3 drugs','SBP -3.8 mm Hg vs placebo at 4 weeks (12.5 mg); durable']],
 check:[['Baxdrostat','ICD-10 I1A.0 (plus I12.9 and N18 if CKD)','Exclude pseudoresistance','Baseline K and Na; eGFR 45+','Recheck K and Na in 1 to 2 weeks'],['Aprocitentan','ICD-10 I1A.0','Pregnancy test if applicable','Baseline Hb and LFTs','Assess volume and HF']],pipe:'Lorundrostat FDA action Dec 22, 2026.'},
